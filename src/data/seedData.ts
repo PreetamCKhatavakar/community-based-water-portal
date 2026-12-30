@@ -1,3 +1,6 @@
+import guideBoilingWater from '../assets/images/guide_boiling_water_1798637185206.jpg';
+import guideSafeStorage from '../assets/images/guide_safe_storage_1798637185097.jpg';
+import guideWaterTesting from '../assets/images/guide_water_testing_1798637184620.jpg';
 import { AwarenessGuide, ChecklistItem, IssueCategory, WaterObservation, WaterReport, WaterSource } from '../types/water';
 
 export const WARDS = [
@@ -241,7 +244,7 @@ export const AWARENESS_GUIDES: AwarenessGuide[] = [
     readTime: '4 min read',
     summary:
       'Learn the exact rolling-boil duration, safe cooling steps, and when to clarify cloudy water before heating.',
-    imageUrl: '/src/assets/images/guide_boiling_water_1798637185206.jpg',
+    imageUrl: guideBoilingWater,
     imageAlt: 'Stainless steel kettle gently boiling clean drinking water with steam rising in morning light',
     sections: [
       {
@@ -275,7 +278,7 @@ export const AWARENESS_GUIDES: AwarenessGuide[] = [
     readTime: '5 min read',
     summary:
       'A practical guide to collecting an uncontaminated glass sample, timing color pads accurately, and logging pH and chlorine.',
-    imageUrl: '/src/assets/images/guide_water_testing_1798637184620.jpg',
+    imageUrl: guideWaterTesting,
     imageAlt: 'Hands holding a plain white water test strip beside a clear glass of drinking water in daylight',
     sections: [
       {
@@ -309,7 +312,7 @@ export const AWARENESS_GUIDES: AwarenessGuide[] = [
     readTime: '4 min read',
     summary:
       'Keep treated water clean from tap to cup using narrow-neck lids, clean gravity filters, and regular vessel washing.',
-    imageUrl: '/src/assets/images/guide_safe_storage_1798637185097.jpg',
+    imageUrl: guideSafeStorage,
     imageAlt: 'Covered glass carafe and white ceramic gravity water dispenser on a bright kitchen counter',
     sections: [
       {

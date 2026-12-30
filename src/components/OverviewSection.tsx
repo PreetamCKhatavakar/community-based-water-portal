@@ -1,4 +1,5 @@
 import { AlertTriangle, ArrowRight, CheckCircle2, Clock } from 'lucide-react';
+import heroClearWater from '../assets/images/hero_clear_water_1798637182226.jpg';
 import { NavSection, WaterObservation, WaterReport } from '../types/water';
 import { formatRelativeDate } from '../utils/waterGuidelines';
 import { SafeImage } from './SafeImage';
@@ -64,7 +65,7 @@ export function OverviewSection({
             <figure className="flex h-full flex-col overflow-hidden rounded-lg border border-[#DCE3E8] bg-white">
               <div className="relative flex-1 min-h-[260px] lg:min-h-[380px]">
                 <SafeImage
-                  src="/src/assets/images/hero_clear_water_1798637182226.jpg"
+                  src={heroClearWater}
                   alt="Clear drinking water pouring from a stainless steel kitchen tap into a glass pitcher in natural daylight"
                   fallbackTitle="Safe Community Drinking Water"
                   className="h-full w-full object-cover"
