@@ -19,11 +19,12 @@ const STORAGE_KEYS = {
   checklist: 'clearwell_checklist_v1',
 };
 
-function readJson<T>(key: string, fallback: T): T {
+function readArray<T>(key: string, fallback: T[]): T[] {
   try {
     const raw = window.localStorage.getItem(key);
     if (!raw) return fallback;
-    return JSON.parse(raw) as T;
+    const parsed: unknown = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as T[]) : fallback;
   } catch {
     return fallback;
   }
@@ -55,13 +56,13 @@ export interface NewObservationInput {
 }
 
 export function useWaterStore() {
-  const [reports, setReports] = useState<WaterReport[]>(() => readJson(STORAGE_KEYS.reports, INITIAL_REPORTS));
+  const [reports, setReports] = useState<WaterReport[]>(() => readArray(STORAGE_KEYS.reports, INITIAL_REPORTS));
   const [observations, setObservations] = useState<WaterObservation[]>(() =>
-    readJson(STORAGE_KEYS.observations, INITIAL_OBSERVATIONS)
+    readArray(STORAGE_KEYS.observations, INITIAL_OBSERVATIONS)
   );
-  const [confirmedIds, setConfirmedIds] = useState<string[]>(() => readJson(STORAGE_KEYS.confirmed, []));
+  const [confirmedIds, setConfirmedIds] = useState<string[]>(() => readArray(STORAGE_KEYS.confirmed, []));
   const [completedChecklistIds, setCompletedChecklistIds] = useState<string[]>(() =>
-    readJson(STORAGE_KEYS.checklist, ['chk-1', 'chk-3'])
+    readArray(STORAGE_KEYS.checklist, ['chk-1', 'chk-3'])
   );
 
   useEffect(() => {
